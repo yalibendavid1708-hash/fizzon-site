@@ -34,10 +34,8 @@ async function fetchKickFollowers({ env, fetchFn }) {
   return { followers };
 }
 
-const sources = {
-  youtube: fetchChannelStats,
-  kick: fetchKickFollowers,
-};
+// עוקבי Kick נטענים רק אם הוגדר KICK_DATA_URL (שרת הנתונים הישן ב-Netlify כבר לא בשימוש)
+const sourcesFor = (env) => (env.KICK_DATA_URL ? { youtube: fetchChannelStats, kick: fetchKickFollowers } : { youtube: fetchChannelStats });
 
 const defaultCache = {}; // name -> { value, at }
 
@@ -46,7 +44,7 @@ const defaultCache = {}; // name -> { value, at }
 export async function getStats({ env = {}, fetchFn = (...a) => fetch(...a), now = Date.now, cache = defaultCache } = {}) {
   const out = { ok: false, generatedAt: new Date(now()).toISOString() };
   await Promise.all(
-    Object.entries(sources).map(async ([name, fn]) => {
+    Object.entries(sourcesFor(env)).map(async ([name, fn]) => {
       const hit = cache[name];
       if (hit && now() - hit.at < TTL_MS) { out[name] = hit.value; out.ok = true; return; }
       try {

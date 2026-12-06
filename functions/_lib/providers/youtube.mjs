@@ -4,7 +4,7 @@
 //
 // חוזה של provider (כל פלטפורמה עתידית, כמו TikTok, צריכה לעמוד בו):
 //   { id, enabled, fetchLatest({ limit, env, fetchFn }) -> Promise<Item[]> }
-//   Item = { id, platform, title, url, thumbnail, publishedAt (ISO) }
+//   Item = { id, platform, title, url, thumbnail, publishedAt (ISO), views, likes, comments (מספר או null) }
 
 const API = 'https://www.googleapis.com/youtube/v3';
 const VIDEO_ID = /^[\w-]{11}$/;
@@ -91,9 +91,30 @@ export const youtube = {
       { part: 'snippet,contentDetails', playlistId, maxResults: '50' },
       apiKey,
     );
-    return normalize(data?.items).slice(0, limit);
+    const items = normalize(data?.items).slice(0, limit);
+    return withStats({ items, fetchFn, apiKey });
   },
 };
+
+const count = (v) => { const n = v == null || v === '' ? NaN : Number(v); return Number.isFinite(n) && n >= 0 ? n : null; };
+
+// צפיות/לייקים/תגובות (videos.list, part=statistics: יחידת מכסה אחת לכל הבקשה).
+// לייקים או תגובות שהוסתרו/כובו מוחזרים כ-null. כשל בשליפה לא מפיל את הגלריה.
+export async function withStats({ items, fetchFn, apiKey }) {
+  const blank = items.map((it) => ({ ...it, views: null, likes: null, comments: null }));
+  if (!items.length) return blank;
+  try {
+    const data = await call(fetchFn, 'videos', { part: 'statistics', id: items.map((i) => i.id).join(','), maxResults: '50' }, apiKey);
+    const by = new Map((data?.items || []).map((v) => [v.id, v.statistics || {}]));
+    return items.map((it) => {
+      const s = by.get(it.id) || {};
+      return { ...it, views: count(s.viewCount), likes: count(s.likeCount), comments: count(s.commentCount) };
+    });
+  } catch (e) {
+    console.error('[youtube] stats failed:', e.message);
+    return blank;
+  }
+}
 
 // מספר המנויים של הערוץ (channels.list, part=statistics: 1 יחידת מכסה).
 // יוטיוב מעגל את המספר ל-3 ספרות משמעותיות; ערוצים שמסתירים מנויים מחזירים null.

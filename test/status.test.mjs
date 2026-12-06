@@ -29,3 +29,15 @@ test('missing credentials -> error', async () => {
   _reset();
   await assert.rejects(getStatus({ env: {}, fetchFn: async () => new Response('{}') }), /missing KICK_CLIENT_ID/);
 });
+
+import { withStats } from '../functions/_lib/providers/youtube.mjs';
+test('withStats merges counts, hidden likes -> null, failure keeps items', async () => {
+  const items = [{ id: 'aaaaaaaaaaa' }, { id: 'bbbbbbbbbbb' }];
+  const ok = async () => new Response(JSON.stringify({ items: [{ id: 'aaaaaaaaaaa', statistics: { viewCount: '120', likeCount: '7', commentCount: '3' } }, { id: 'bbbbbbbbbbb', statistics: { viewCount: '5' } }] }));
+  const r = await withStats({ items, fetchFn: ok, apiKey: 'k' });
+  assert.deepEqual([r[0].views, r[0].likes, r[0].comments], [120, 7, 3]);
+  assert.deepEqual([r[1].views, r[1].likes, r[1].comments], [5, null, null]);
+  const bad = async () => new Response('x', { status: 403 });
+  const r2 = await withStats({ items, fetchFn: bad, apiKey: 'k' });
+  assert.equal(r2.length, 2); assert.equal(r2[0].views, null);
+});

@@ -12,8 +12,8 @@
 
 ## נקודות קצה
 - `GET /api/kick-status` → `{ ok, online, viewers, title, category, thumbnail, startedAt }`. מטמון של 15 שניות בקצה. כשהערוץ לא משדר, האתר מסתיר את כרטיס "בשידור עכשיו".
-- `GET /api/videos?platforms=youtube&limit=8` → סרטוני YouTube אחרונים.
-- `GET /api/channel-stats` → מנויי YouTube (ועוקבי Kick אם הוגדר `KICK_DATA_URL`).
+- `GET /api/videos?platforms=youtube&limit=4` → סרטוני YouTube אחרונים: `{ items:[{ id, title, url, thumbnail, publishedAt, views, likes, comments }] }`. לייקים/תגובות שמוסתרים מוחזרים כ-null. עולה 2 יחידות מכסה לבקשה, עם מטמון.
+- `GET /api/channel-stats` → `{ youtube:{ subscribers } }` (מוצג בכרטיס היוטיוב). עוקבי Kick רק אם הוגדר `KICK_DATA_URL`.
 
 ## טבלת "צופים גדולים"
 האתר קורא את הקובץ `public/data/watchtime.json` (נטען מאותו דומיין, מתעדכן בכל Deploy):
