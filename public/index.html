@@ -344,7 +344,7 @@ var KickUI=(function(){
 (function(){
   if(!KickAPI.configured){KickUI.statusError();return}
   var STATUS_MS=30000,ts=null,gen=0;
-  function pollStatus(g){KickAPI.status().then(KickUI.status,KickUI.statusError).then(function(){if(!document.hidden&&g===gen)ts=setTimeout(function(){pollStatus(g)},STATUS_MS)})}
+  function pollStatus(g){var ok=true;KickAPI.status().then(KickUI.status,function(e){ok=false;KickUI.statusError(e)}).then(function(){if(!document.hidden&&g===gen)ts=setTimeout(function(){pollStatus(g)},ok?STATUS_MS:180000)})}
   function startAll(){gen++;clearTimeout(ts);pollStatus(gen)}
   document.addEventListener('visibilitychange',function(){if(document.hidden){gen++;clearTimeout(ts)}else startAll()});
   startAll();

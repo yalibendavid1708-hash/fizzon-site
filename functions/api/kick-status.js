@@ -5,5 +5,9 @@ import { json, fetcher, cached } from '../_lib/http.mjs';
 export const onRequestGet = (ctx) =>
   cached(ctx, 15, async () => {
     try { return json(await getStatus({ env: ctx.env, fetchFn: fetcher }), 200); }
-    catch (e) { console.error('[kick-status]', e.message); return json({ ok: false, error: 'upstream-unavailable' }, 502, { 'Cache-Control': 'no-store' }); }
+    catch (e) {
+      const missing = /^missing /.test(e.message); // הודעות השגיאה כאן לא כוללות סודות
+      if (!missing) console.error('[kick-status]', e.message);
+      return json({ ok: false, error: missing ? 'not-configured' : 'upstream-unavailable', detail: e.message }, missing ? 503 : 502, { 'Cache-Control': 'no-store' });
+    }
   });
