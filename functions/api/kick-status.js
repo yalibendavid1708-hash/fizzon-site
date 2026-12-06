@@ -8,6 +8,6 @@ export const onRequestGet = (ctx) =>
     catch (e) {
       const missing = /^missing /.test(e.message); // הודעות השגיאה כאן לא כוללות סודות
       if (!missing) console.error('[kick-status]', e.message);
-      return json({ ok: false, error: missing ? 'not-configured' : 'upstream-unavailable', detail: e.message, ...(missing ? { seenEnvNames: Object.keys(ctx.env || {}).filter((n) => n !== 'ASSETS') } : {}) }, missing ? 503 : 502, { 'Cache-Control': 'no-store' });
+      return json({ ok: false, error: missing ? 'not-configured' : 'upstream-unavailable', detail: e.message }, missing ? 503 : 502, { 'Cache-Control': 'no-store' });
     }
   });

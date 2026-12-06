@@ -4,7 +4,8 @@ let tok = null;
 
 async function appToken(env, fetchFn, force = false) {
   if (!force && tok && tok.exp > Date.now() + 60000) return tok.v;
-  const id = (env.KICK_CLIENT_ID || '').trim(), secret = (env.KICK_CLIENT_SECRET || '').trim();
+  // KIKC_CLIENT_SECRET: שם שגוי שהוגדר בטעות בלוח הבקרה; נתמך זמנית עד שהשם יתוקן
+  const id = (env.KICK_CLIENT_ID || '').trim(), secret = (env.KICK_CLIENT_SECRET || env.KIKC_CLIENT_SECRET || '').trim();
   if (!id) throw new Error('missing KICK_CLIENT_ID');
   if (!secret) throw new Error('missing KICK_CLIENT_SECRET');
   const res = await fetchFn(`${ID}/oauth/token`, {
