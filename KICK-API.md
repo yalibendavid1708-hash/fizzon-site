@@ -1,6 +1,6 @@
-# שרת הנתונים של האתר (Cloudflare Pages Functions)
+# שרת הנתונים של האתר (Cloudflare Worker)
 
-הפונקציות נמצאות ב-`functions/`, באותו פרויקט עם האתר, ולכן אין CORS וכתובת הבסיס באתר היא `/api`.
+הלוגיקה ב-`functions/` והניתוב ב-`src/worker.js`, באותו Worker עם האתר, ולכן אין CORS וכתובת הבסיס באתר היא `/api`.
 כל המפתחות נקראים רק ממשתני הסביבה של Cloudflare ולא נשלחים לדפדפן.
 
 ## משתני סביבה (Settings → Variables and Secrets)
@@ -16,7 +16,7 @@
 - `GET /api/channel-stats` → מנויי YouTube (ועוקבי Kick אם הוגדר `KICK_DATA_URL`).
 
 ## טבלת "צופים גדולים"
-האתר קורא את הקובץ `data/watchtime.json` (נטען מאותו דומיין, מתעדכן בכל Deploy):
+האתר קורא את הקובץ `public/data/watchtime.json` (נטען מאותו דומיין, מתעדכן בכל Deploy):
 
     { "updatedAt": "2026-12-06T10:00:00Z", "entries": [ { "username": "name", "minutes": 4510 } ] }
 
