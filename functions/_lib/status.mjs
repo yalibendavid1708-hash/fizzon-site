@@ -26,7 +26,16 @@ export const _reset = () => { tok = null; };
 export function normalizeChannel(c) {
   const s = c?.stream;
   const online = !!(s && s.is_live);
-  const th = typeof s?.thumbnail === 'string' && /^https:\/\//.test(s.thumbnail) ? s.thumbnail : null;
+  const pick = (v) => {
+    if (Array.isArray(v)) v = v[0];
+    if (v && typeof v === 'object') v = v.url || v.src || v.original || v.large || v.medium;
+    if (typeof v !== 'string') return null;
+    v = v.trim();
+    if (v.startsWith('//')) v = 'https:' + v;
+    else if (v.startsWith('http://')) v = 'https://' + v.slice(7);
+    return /^https:\/\//.test(v) ? v : null;
+  };
+  const th = pick(s?.thumbnail) || pick(s?.thumbnail_url) || pick(c?.thumbnail) || pick(c?.stream_thumbnail) || null;
   const st = Date.parse(s?.start_time);
   return {
     online,
