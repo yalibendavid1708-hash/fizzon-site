@@ -60,6 +60,16 @@ body.intro{overflow:hidden}
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
 @keyframes rage{0%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-2px)}100%{transform:translate(0,0)}}
 @keyframes wag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+/* חיים ברקע: חלקיקים עולים, כוכבים נופלים, גלי אור */
+.pt{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle,rgba(240,225,255,.95) 0,rgba(192,132,252,.55) 35%,rgba(168,85,247,0) 70%);will-change:transform,opacity;animation:rise var(--d) linear var(--dl) infinite}
+@keyframes rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:var(--o)}50%{transform:translate3d(var(--x),-55vh,0) scale(1)}88%{opacity:var(--o)}100%{transform:translate3d(calc(var(--x)*-.6),-112vh,0) scale(.7);opacity:0}}
+.sh{position:absolute;top:var(--y);left:var(--l);width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;transform:rotate(28deg);will-change:transform,opacity;animation:shoot var(--d) ease-in var(--dl) infinite}
+@keyframes shoot{0%{opacity:0;transform:translate3d(0,0,0) rotate(28deg)}2%{opacity:1}9%{opacity:0;transform:translate3d(60vw,32vw,0) rotate(28deg)}100%{opacity:0;transform:translate3d(60vw,32vw,0) rotate(28deg)}}
+.wv{-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);position:absolute;left:-30%;width:160%;height:38vh;background:linear-gradient(100deg,transparent 20%,rgba(192,132,252,.16) 45%,rgba(236,215,255,.12) 52%,transparent 75%);will-change:transform;animation:wave var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes wave{from{transform:translate3d(-14%,0,0) skewX(-14deg)}to{transform:translate3d(14%,0,0) skewX(-14deg)}}
+@media(prefers-reduced-motion:reduce){.pt,.sh,.wv{display:none}}
+html.a11y-still .pt,html.a11y-still .sh,html.a11y-still .wv{display:none}
+html.a11y-contrast .pt,html.a11y-contrast .sh,html.a11y-contrast .wv{display:none}
 main{position:relative;z-index:1;overflow-x:clip;max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
 body:not(.ready) main,body:not(.ready) footer{opacity:0}
 .top{display:flex;justify-content:flex-start;margin-bottom:-6px;position:relative;z-index:3}
@@ -363,6 +373,11 @@ document.getElementById('stmt-close').addEventListener('click',function(){dlg.cl
 apply();
 })();
 </script>
+<script>(function(){var sp=document.getElementById('space');if(!sp)return;var f=document.createDocumentFragment(),i,e,r=Math.random;
+for(i=0;i<3;i++){e=document.createElement('i');e.className='wv';e.style.cssText='top:'+(8+i*30)+'%;--d:'+(14+i*5)+'s;--dl:-'+(i*4)+'s';f.appendChild(e)}
+for(i=0;i<34;i++){e=document.createElement('i');e.className='pt';var s=5+r()*13;e.style.cssText='left:'+(r()*100)+'%;width:'+s+'px;height:'+s+'px;--d:'+(9+r()*14)+'s;--dl:-'+(r()*20)+'s;--x:'+((r()-.5)*90)+'px;--o:'+(.35+r()*.6);f.appendChild(e)}
+for(i=0;i<4;i++){e=document.createElement('i');e.className='sh';e.style.cssText='--y:'+(r()*35)+'%;--l:'+(r()*50)+'%;--d:'+(7+r()*6)+'s;--dl:-'+(r()*8)+'s';f.appendChild(e)}
+sp.appendChild(f)})();</script>
 <script>
 (function(){
 'use strict';
