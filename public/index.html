@@ -17,20 +17,21 @@ html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{margin:0;min-height:100vh;overflow-x:hidden;font-family:var(--font);color:#f3eaff;-webkit-font-smoothing:antialiased;background:#05010f}
 body.intro{overflow:hidden}
 
-/* ---------- רקע: משבצות סגולות, קווים שחורים, פסי אור נעים ---------- */
-.space{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#000 var(--tiles);background-size:360px 360px}
-.space::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(5,1,15,0) 25%,rgba(5,1,15,.55) 75%,rgba(5,1,15,.82) 100%)}
-.sk{position:absolute;left:0;top:0;opacity:.95;will-change:transform}
-.sk.h{width:var(--l);height:3px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--c) 75%,#fff);animation:skx var(--d) linear var(--dl) infinite}
-.sk.h.r{background:linear-gradient(270deg,transparent,var(--c) 75%,#fff);animation-name:skxr}
-.sk.v{width:3px;height:var(--l);margin-left:-1px;background:linear-gradient(180deg,transparent,var(--c) 75%,#fff);animation:sky var(--d) linear var(--dl) infinite}
-.sk.v.r{background:linear-gradient(0deg,transparent,var(--c) 75%,#fff);animation-name:skyr}
-@keyframes skx{from{transform:translate3d(-260px,0,0)}to{transform:translate3d(calc(100vw + 260px),0,0)}}
-@keyframes skxr{from{transform:translate3d(calc(100vw + 260px),0,0)}to{transform:translate3d(-260px,0,0)}}
-@keyframes sky{from{transform:translate3d(0,-260px,0)}to{transform:translate3d(0,calc(100vh + 260px),0)}}
-@keyframes skyr{from{transform:translate3d(0,calc(100vh + 260px),0)}to{transform:translate3d(0,-260px,0)}}
-.lit{position:absolute;width:34px;height:34px;background:#a855f7;opacity:0;animation:lit var(--d) ease-in-out var(--dl) infinite}
-@keyframes lit{0%,100%{opacity:0}50%{opacity:.34}}
+/* ---------- רקע: סגול ושחור נע ---------- */
+.space{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#05010d}
+.space .b{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;border-radius:50%;will-change:transform;
+ background:radial-gradient(circle,var(--c) 0,transparent 62%)}
+.space .b1{--c:rgba(147,51,234,.62);animation:bd1 15s ease-in-out infinite alternate}
+.space .b2{--c:rgba(88,28,200,.55);animation:bd2 19s ease-in-out infinite alternate}
+.space .b3{--c:rgba(192,100,255,.38);width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;animation:bd3 13s ease-in-out infinite alternate}
+.space .b4{--c:rgba(0,0,0,.9);width:80vmax;height:80vmax;margin:-40vmax 0 0 -40vmax;animation:bd4 17s ease-in-out infinite alternate}
+.space .b5{--c:rgba(0,0,0,.85);width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;animation:bd5 14s ease-in-out infinite alternate}
+@keyframes bd1{from{transform:translate3d(-38vw,-30vh,0) scale(.9)}to{transform:translate3d(30vw,26vh,0) scale(1.15)}}
+@keyframes bd2{from{transform:translate3d(40vw,-28vh,0) scale(1.1)}to{transform:translate3d(-32vw,34vh,0) scale(.85)}}
+@keyframes bd3{from{transform:translate3d(-10vw,40vh,0) scale(1)}to{transform:translate3d(18vw,-36vh,0) scale(1.2)}}
+@keyframes bd4{from{transform:translate3d(24vw,6vh,0) scale(.9)}to{transform:translate3d(-26vw,-12vh,0) scale(1.15)}}
+@keyframes bd5{from{transform:translate3d(-30vw,24vh,0) scale(1.1)}to{transform:translate3d(10vw,-20vh,0) scale(.9)}}
+.space::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(5,1,13,0) 30%,rgba(5,1,13,.6) 100%)}
 
 main{position:relative;z-index:1;overflow-x:clip;max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
 body:not(.ready) main,body:not(.ready) footer{opacity:0}
@@ -247,7 +248,7 @@ html.a11y-contrast .title,html.a11y-contrast .title .z{color:#fff!important}
 </svg>
 
 <div class="mglow" id="mglow" aria-hidden="true"></div>
-<div class="space" id="space" aria-hidden="true"></div>
+<div class="space" id="space" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="b b5"></i></div>
 
 
 <div id="intro" aria-hidden="true">
@@ -379,24 +380,6 @@ document.addEventListener('click',function(ev){
   function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
 });
-/* ---- רקע: פסי אור שנעים על קווי המשבצות + משבצות שנדלקות ---- */
-(function(){
-  var sp=document.getElementById('space');if(!sp)return;
-  var G=36,COL=['#c084fc','#c084fc','#a78bfa','#e9d5ff','#22d3ee','#f472b6'],timer=null,els=[];
-  function rnd(a,b){return a+Math.random()*(b-a)}
-  function make(cls,css){var d=document.createElement('div');d.className=cls;d.style.cssText=css;sp.appendChild(d);els.push(d);return d}
-  function build(){
-    els.forEach(function(e){if(e.parentNode)e.parentNode.removeChild(e)});els=[];
-    var W=window.innerWidth,H=window.innerHeight,rows=Math.ceil(H/G),cols=Math.ceil(W/G),i;
-    var nh=Math.max(5,Math.min(13,Math.round(H/95))),nv=Math.max(4,Math.min(14,Math.round(W/120)));
-    for(i=0;i<nh;i++)make('sk h'+(Math.random()<.5?' r':''),'top:'+(Math.floor(rnd(1,rows))*G)+'px;--l:'+Math.round(rnd(100,240))+'px;--c:'+COL[i%COL.length]+';--d:'+rnd(5,12).toFixed(1)+'s;--dl:-'+rnd(0,12).toFixed(1)+'s');
-    for(i=0;i<nv;i++)make('sk v'+(Math.random()<.5?' r':''),'left:'+(Math.floor(rnd(1,cols))*G)+'px;--l:'+Math.round(rnd(100,240))+'px;--c:'+COL[(i+2)%COL.length]+';--d:'+rnd(6,13).toFixed(1)+'s;--dl:-'+rnd(0,13).toFixed(1)+'s');
-    var nl=Math.max(8,Math.min(18,Math.round(cols*rows/45)));
-    for(i=0;i<nl;i++)make('lit','left:'+(Math.floor(rnd(0,cols))*G+1)+'px;top:'+(Math.floor(rnd(0,rows))*G+1)+'px;--d:'+rnd(3,7).toFixed(1)+'s;--dl:-'+rnd(0,7).toFixed(1)+'s');
-  }
-  build();
-  window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(build,350)});
-})();
 /* ============ Kick data layer ============
    KickAPI  = רק גישה לשרת הנתונים (fetch + בדיקת מבנה). אין בו מפתחות.
    KickUI   = רק תצוגה (DOM). לא יודע מאיפה הנתונים מגיעים.
