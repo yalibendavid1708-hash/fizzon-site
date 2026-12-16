@@ -24,3 +24,24 @@ test('claim endpoint rules', async () => {
   assert.equal((await onRequestPost({ request: req({ name: 'דני', balance: 10000 }), env })).status, 200);
   assert.equal((await onRequestPost({ request: req({ name: 'דני', balance: 10000 }), env: {} })).status, 503);
 });
+
+import worker, { rateLimited } from '../src/worker.js';
+test('rate limiter blocks after limit', () => {
+  const now = Date.now();
+  let blocked = 0;
+  for (let i = 0; i < 8; i++) if (rateLimited('t|x', 6, now + i)) blocked++;
+  assert.equal(blocked, 2);
+});
+test('claim rejects cross-origin and sets hardening headers', async () => {
+  const env = { CLAIM_SECRET: S, ASSETS: { fetch: async () => new Response('ok') } };
+  const ctx = { waitUntil() {} };
+  const bad = new Request('https://site.test/api/claim', { method: 'POST', headers: { Origin: 'https://evil.test', 'CF-Connecting-IP': '1.1.1.1' }, body: '{}' });
+  assert.equal((await worker.fetch(bad, env, ctx)).status, 403);
+  const good = new Request('https://site.test/api/claim', { method: 'POST', headers: { Origin: 'https://site.test', 'CF-Connecting-IP': '2.2.2.2' }, body: JSON.stringify({ name: 'דני', balance: 10000 }) });
+  const r = await worker.fetch(good, env, ctx);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), null);
+  assert.equal((await worker.fetch(new Request('https://site.test/api/claim'), env, ctx)).status, 405);
+  assert.equal((await worker.fetch(new Request('https://site.test/x', { method: 'POST' }), env, ctx)).status, 405);
+});

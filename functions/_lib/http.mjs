@@ -5,9 +5,11 @@ export const json = (body, status = 200, extra = {}) =>
 export const fetcher = (...a) => fetch(...a);
 
 // מטמון קצר בקצה של Cloudflare כדי לא להפציץ את Kick/YouTube כשיש הרבה גולשים
-export async function cached(ctx, ttl, produce) {
+export async function cached(ctx, ttl, produce, keySuffix = '') {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const key = new Request(new URL(ctx.request.url).origin + new URL(ctx.request.url).pathname + new URL(ctx.request.url).search, { method: 'GET' });
+  const u = new URL(ctx.request.url);
+  // המפתח נבנה רק מפרמטרים שאושרו, כדי שאי אפשר יהיה להציף את המטמון ואת מכסת ה-API עם כתובות אקראיות
+  const key = new Request(u.origin + u.pathname + keySuffix, { method: 'GET' });
   if (cache) { const hit = await cache.match(key); if (hit) return hit; }
   const res = await produce();
   if (cache && res.status === 200) {
