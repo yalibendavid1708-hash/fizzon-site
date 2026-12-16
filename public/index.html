@@ -85,8 +85,7 @@ html.a11y-contrast .pt,html.a11y-contrast .sh,html.a11y-contrast .wv{display:non
 .gb[aria-pressed=true]{background:#facc15;color:#2a0f5a;border-color:#facc15}
 .grow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .hand{display:flex;gap:8px;min-height:62px;flex-wrap:wrap;align-items:center}
-.pc{display:inline-grid;place-items:center;width:46px;height:62px;border-radius:9px;background:#fff;color:#111;font-weight:900;font-size:1.05rem;box-shadow:0 3px 0 #0006;direction:ltr}
-.pc.red{color:#dc2626}.pc.hid{background:repeating-linear-gradient(45deg,#6d28d9,#6d28d9 6px,#4c1d95 6px,#4c1d95 12px);color:#fff}
+.pc.red{color:#dc2626}
 .gtot{font-weight:700;color:var(--lav);margin:6px 0 2px}
 .gmsg{min-height:1.6em;font-weight:800;margin-top:8px;color:#fde68a}
 .rlout{display:grid;place-items:center;width:96px;height:96px;margin:12px auto 4px;border-radius:50%;font-size:2.2rem;font-weight:900;border:5px solid #fff;background:#334155;color:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.3)}
@@ -96,6 +95,32 @@ html.a11y-contrast .pt,html.a11y-contrast .sh,html.a11y-contrast .wv{display:non
 .rlnum input{width:80px;font:inherit;font-weight:800;padding:8px;border-radius:10px;border:2px solid var(--edge);background:#0f0630;color:#fff;text-align:center}
 .rlnum[hidden]{display:none}
 .gbar button[hidden]{display:none}
+.wheelbox{display:grid;place-items:center;margin:14px 0 4px}
+.wheelbox canvas{display:block;border-radius:50%;box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 24px rgba(168,85,247,.35)}
+.btable{position:relative;margin:12px 0;padding:16px 10px 22px;border-radius:26px 26px 140px 140px/26px 26px 110px 110px;background:radial-gradient(ellipse at 50% 38%,#12905a,#0b6a40 55%,#064528);border:9px solid #6b3a17;box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 0 0 3px #2a1206,0 8px 0 #1a0b05;direction:rtl}
+.bt-top{display:flex;align-items:flex-start;gap:12px;min-height:110px}
+.bt-zone{flex:1;min-width:0}
+.shoe{position:relative;width:46px;height:64px;flex:none;margin-top:6px}
+.shoe i{position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(45deg,#6d28d9,#6d28d9 5px,#4c1d95 5px,#4c1d95 10px);border:2px solid #fff;box-shadow:0 2px 0 #0006}
+.shoe i:nth-child(2){transform:translate(3px,-3px)}.shoe i:nth-child(3){transform:translate(6px,-6px)}
+.bt-arc{margin:10px auto;text-align:center;font-weight:900;letter-spacing:.14em;color:rgba(253,230,138,.55);font-size:.85rem;border-top:2px solid rgba(253,230,138,.3);border-bottom:2px solid rgba(253,230,138,.3);padding:4px 0;width:86%;border-radius:50%/20px}
+.bt-bot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.spot{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:3px dashed rgba(253,230,138,.7);margin-top:6px}
+.spot span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:repeating-conic-gradient(#dc2626 0 20deg,#fff 20deg 40deg);color:#fff;font-weight:900;font-size:.8rem;text-shadow:0 0 3px #000,0 0 3px #000;border:3px solid #7f1d1d;box-shadow:0 3px 0 #0007}
+.btable .gtot{color:#fde68a;font-size:.9rem;margin:0}
+.btable .hand{justify-content:center;min-height:82px}
+.pc{position:relative;width:54px;height:76px;border-radius:7px;background:linear-gradient(160deg,#fff,#eceaf5);color:#111;font-weight:900;box-shadow:0 3px 6px #0007;direction:ltr;display:block;overflow:hidden}
+.pc .c1,.pc .c2{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;font-style:normal}
+.pc .c1{top:4px;left:5px}.pc .c2{bottom:4px;right:5px;transform:rotate(180deg)}
+.pc .c1 b,.pc .c2 b{font-size:.95rem}.pc .c1 u,.pc .c2 u{text-decoration:none;font-size:.85rem}
+.pc .cm{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:1.9rem}
+.pc.hid{background:repeating-linear-gradient(45deg,#6d28d9,#6d28d9 6px,#4c1d95 6px,#4c1d95 12px);border:3px solid #fff}
+.pc.deal{animation:dealIn .38s ease-out both}
+@keyframes dealIn{from{transform:translate(-70px,-90px) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+#bj-chips .gb.chip,#rl-chips .gb.chip{width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;border:4px dashed #fff;background:var(--c,#2563eb);color:#fff;box-shadow:0 4px 0 #0006;font-weight:900}
+#bj-chips [data-v="10"],#rl-chips [data-v="10"]{--c:#2563eb}#bj-chips [data-v="50"],#rl-chips [data-v="50"]{--c:#dc2626}#bj-chips [data-v="100"],#rl-chips [data-v="100"]{--c:#111827}#bj-chips [data-v="250"],#rl-chips [data-v="250"]{--c:#16a34a}
+#bj-chips .gb[aria-pressed=true],#rl-chips .gb[aria-pressed=true]{outline:3px solid #facc15;outline-offset:3px;border-color:#fde68a;color:#fff}
+@media(prefers-reduced-motion:reduce){.pc.deal{animation:none}}
 main{position:relative;z-index:1;overflow-x:clip;max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
 body:not(.ready) main,body:not(.ready) footer{opacity:0}
 .top{display:flex;justify-content:flex-start;margin-bottom:-6px;position:relative;z-index:3}
@@ -338,8 +363,9 @@ html.a11y-contrast .title,html.a11y-contrast .title .z{color:#fff!important}
 <div class="gbar"><span>הנקודות שלך: <b id="g-bal">1000</b></span><button type="button" class="gb alt" id="g-reset" hidden>קבל נקודות</button></div>
 <div class="game" id="bj"><h3>בלאק ג׳ק <span class="badge">סיכוי ניצחון 50%</span></h3><p class="note">מנצחים את הדילר בלי לעבור 21. ניצחון מחזיר פי 2 מההימור.</p>
 <div class="grow" id="bj-chips" role="group" aria-label="סכום הימור בבלאק ג׳ק"><button type="button" class="gb chip" data-v="10">10</button><button type="button" class="gb chip" data-v="50">50</button><button type="button" class="gb chip" data-v="100">100</button><button type="button" class="gb chip" data-v="250">250</button></div>
-<div class="gtot" id="bj-dt"></div><div class="hand" id="bj-d" aria-label="הקלפים של הדילר"></div>
-<div class="gtot" id="bj-pt"></div><div class="hand" id="bj-p" aria-label="הקלפים שלך"></div>
+<div class="btable"><div class="bt-top"><div class="shoe" aria-hidden="true"><i></i><i></i><i></i></div><div class="bt-zone"><div class="gtot" id="bj-dt"></div><div class="hand" id="bj-d" aria-label="הקלפים של הדילר"></div></div></div>
+<div class="bt-arc" aria-hidden="true">BLACKJACK · סיכוי 50%</div>
+<div class="bt-bot"><div class="hand" id="bj-p" aria-label="הקלפים שלך"></div><div class="gtot" id="bj-pt"></div><div class="spot" aria-hidden="true"><span id="bj-spotv">50</span></div></div></div>
 <div class="grow"><button type="button" class="gb" id="bj-deal">חלק</button><button type="button" class="gb alt" id="bj-hit" disabled>קח קלף</button><button type="button" class="gb alt" id="bj-stand" disabled>עצור</button></div>
 <div class="gmsg" id="bj-msg" role="status" aria-live="polite"></div></div>
 <div class="game" id="rl"><h3>רולטה <span class="badge">0-36 אמיתי</span></h3><p class="note">גלגל אירופאי עם 37 מספרים והסתברויות ותשלומים כמו בקזינו אמיתי. המספר שיוצא מוצג למטה.</p>
@@ -347,7 +373,7 @@ html.a11y-contrast .title,html.a11y-contrast .title .z{color:#fff!important}
 <div class="grow" id="rl-types" role="group" aria-label="סוג הימור"><button type="button" class="gb chip" data-t="red">אדום</button><button type="button" class="gb chip" data-t="black">שחור</button><button type="button" class="gb chip" data-t="even">זוגי</button><button type="button" class="gb chip" data-t="odd">אי-זוגי</button><button type="button" class="gb chip" data-t="low">1-18</button><button type="button" class="gb chip" data-t="high">19-36</button><button type="button" class="gb chip" data-t="d1">1-12</button><button type="button" class="gb chip" data-t="d2">13-24</button><button type="button" class="gb chip" data-t="d3">25-36</button><button type="button" class="gb chip" data-t="num">מספר</button></div>
 <label class="rlnum" id="rl-numwrap" hidden>המספר שלך (0-36), משלם פי 35: <input id="rl-num" type="number" min="0" max="36" value="7" inputmode="numeric"></label>
 <button type="button" class="gb" id="rl-spin">סובב</button>
-<div class="rlout" id="rl-out" aria-hidden="true">?</div><div class="gmsg" id="rl-msg" role="status" aria-live="polite" style="text-align:center"></div></div>
+<div class="wheelbox"><canvas id="rl-wheel" width="340" height="340" aria-hidden="true"></canvas></div><div class="rlout" id="rl-out" aria-label="המספר שיצא">?</div><div class="gmsg" id="rl-msg" role="status" aria-live="polite" style="text-align:center"></div></div>
 </section>
 
 </main>
@@ -600,10 +626,20 @@ chips($('rl-chips'),function(){return rlBet},function(v){rlBet=v});
 var SU=['♠','♥','♦','♣'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 function val(r){return r===0?11:(r>=9?10:r+1)}
 function total(h){var s=0,a=0,i;for(i=0;i<h.length;i++){s+=val(h[i]);if(h[i]===0)a++}while(s>21&&a>0){s-=10;a--}return s}
-function card(r,hid){var d=document.createElement('span');d.className='pc'+(hid?' hid':'');
-  if(!hid){var su=rnd(4);d.textContent=RK[r]+SU[su];if(su===1||su===2)d.classList.add('red')}else d.textContent='?';return d}
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function card(r,su,hid,anim){
+  var d=mk('span','pc'+(hid?' hid':'')+(anim?' deal':''));
+  if(hid){d.setAttribute('aria-label','קלף מוסתר');return d}
+  if(su===1||su===2)d.classList.add('red');
+  d.setAttribute('aria-label',RK[r]+' '+SU[su]);
+  var c1=mk('i','c1'),c2=mk('i','c2');
+  c1.appendChild(mk('b','',RK[r]));c1.appendChild(mk('u','',SU[su]));
+  c2.appendChild(mk('b','',RK[r]));c2.appendChild(mk('u','',SU[su]));
+  d.appendChild(c1);d.appendChild(mk('em','cm',SU[su]));d.appendChild(c2);return d}
 function msgBJ(t){$('bj-msg').textContent=t}
 var bj=null;
+function addP(r){bj.p.push(r);bj.ps.push(rnd(4))}
+function addD(r){bj.d.push(r);bj.ds.push(rnd(4))}
 function drawCard(hand,win){ /* קלף אקראי, לפי תוצאה שנקבעה מראש */
   var tries=0,r,t;
   do{r=rnd(13);t=total(hand.concat([r]));tries++}
@@ -612,27 +648,33 @@ function drawCard(hand,win){ /* קלף אקראי, לפי תוצאה שנקבע�
 }
 function render(){
   var pr=$('bj-p'),dr=$('bj-d');pr.textContent='';dr.textContent='';
-  bj.p.forEach(function(c,i){pr.appendChild(card(c,false))});
-  bj.d.forEach(function(c,i){dr.appendChild(card(c,false))});
-  if(bj.hole)dr.appendChild(card(0,true));
+  bj.p.forEach(function(c,i){pr.appendChild(card(c,bj.ps[i],false,i>=bj.pr))});
+  bj.d.forEach(function(c,i){dr.appendChild(card(c,bj.ds[i],false,i>=bj.dr))});
+  if(bj.hole)dr.appendChild(card(0,0,true,!bj.holeSeen));
+  bj.pr=bj.p.length;bj.dr=bj.d.length;bj.holeSeen=true;
   $('bj-pt').textContent=bj.p.length?'הסכום שלך: '+total(bj.p):'';
-  $('bj-dt').textContent=bj.d.length?'הדילר: '+(bj.hole?val(bj.d[0])===11?11:total(bj.d):total(bj.d)):'';
+  $('bj-dt').textContent=bj.d.length?'הדילר: '+(bj.hole?val(bj.d[0]):total(bj.d)):'';
 }
 function btns(deal,hit,stand){$('bj-deal').disabled=!deal;$('bj-hit').disabled=!hit;$('bj-stand').disabled=!stand}
-$('bj-deal').addEventListener('click',function(){
+function spot(){$('bj-spotv').textContent=bjBet}
+$('bj-chips').addEventListener('click',spot);spot();
+$('bj-deal').addEventListener('click',async function(){
   if(busy)return;
   if(bal<bjBet){msgBJ(bal<MIN?'נגמרו הנקודות, לחץ על "קבל נקודות"':'אין מספיק נקודות לסכום הזה');return}
+  busy=true;btns(false,false,false);
   setBal(bal-bjBet);
-  var win=coin();bj={win:win,bet:bjBet,p:[],d:[rnd(13)],hole:true};
-  bj.p.push(rnd(13));
+  var win=coin();bj={win:win,bet:bjBet,p:[],d:[],ps:[],ds:[],hole:true,pr:0,dr:0,holeSeen:false};
+  msgBJ('');
+  addP(rnd(13));render();await sleep(380);
+  addD(rnd(13));render();await sleep(380);
   var c2,k=0;do{c2=rnd(13);k++}while(k<80&&!win&&total(bj.p.concat([c2]))===21);
-  bj.p.push(c2);
-  msgBJ('');render();
+  addP(c2);render();await sleep(380);
+  render();busy=false;
   if(total(bj.p)===21)stand();else btns(false,true,true);
 });
 $('bj-hit').addEventListener('click',function(){
   if(busy||!bj)return;
-  bj.p.push(drawCard(bj.p,bj.win));render();
+  addP(drawCard(bj.p,bj.win));render();
   var t=total(bj.p);
   if(t>21)finish(false,'חרגת מ-21, הפסדת');else if(t===21)stand();
 });
@@ -644,12 +686,11 @@ async function stand(){
     sim=[bj.d[0],rnd(13)];
     while(total(sim)<17)sim.push(rnd(13));
     var t=total(sim),ok=bj.win?(t>21||t<p):(t<=21&&t>p);
-    if(ok){best=sim;break}
-    best=sim;
+    best=sim;if(ok)break;
   }
   bj.hole=false;
-  var seq=best.slice(1);bj.d=[best[0]];render();await sleep(500);
-  for(i=0;i<seq.length;i++){bj.d.push(seq[i]);render();await sleep(550)}
+  var seq=best.slice(1);render();await sleep(500);
+  for(i=0;i<seq.length;i++){addD(seq[i]);render();await sleep(600)}
   var dt=total(bj.d);
   if(dt>21)finish(true,'הדילר חרג, ניצחת!');
   else if(p>dt)finish(true,'ניצחת! '+p+' מול '+dt);
@@ -677,13 +718,67 @@ var tb=$('rl-types').querySelectorAll('button');
 function upd2(){[].forEach.call(tb,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===rlType?'true':'false')});$('rl-numwrap').hidden=rlType!=='num'}
 upd2();
 $('rl-num').addEventListener('input',function(){var v=parseInt(this.value,10);if(isFinite(v))rlNum=Math.max(0,Math.min(36,v))});
+var ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+var wc=$('rl-wheel'),wx=wc.getContext('2d'),WS=0,TAU=Math.PI*2,PA=TAU/37;
+function sizeWheel(){var s=Math.min(wc.parentNode.clientWidth||320,360),d=Math.min(window.devicePixelRatio||1,2);WS=s;wc.style.width=s+'px';wc.style.height=s+'px';wc.width=Math.round(s*d);wc.height=Math.round(s*d);wx.setTransform(d,0,0,d,0,0)}
+function pocketAng(i){return -Math.PI/2+i*PA}
+function drawWheel(wa,ba,br,showBall){
+  var s=WS,R=s/2,c=wx,i,a,r;
+  c.clearRect(0,0,s,s);c.save();c.translate(R,R);
+  /* מסגרת עץ */
+  var g=c.createRadialGradient(0,0,R*.74,0,0,R);g.addColorStop(0,'#5b2f12');g.addColorStop(.5,'#8a4b1e');g.addColorStop(.8,'#4a230c');g.addColorStop(1,'#2a1206');
+  c.fillStyle=g;c.beginPath();c.arc(0,0,R*.995,0,TAU);c.fill();
+  c.strokeStyle='rgba(250,204,21,.8)';c.lineWidth=2;c.beginPath();c.arc(0,0,R*.93,0,TAU);c.stroke();
+  for(i=0;i<8;i++){a=i*TAU/8+Math.PI/8;c.fillStyle='#fde68a';c.save();c.rotate(a);c.translate(R*.965,0);c.rotate(Math.PI/4);c.fillRect(-3,-3,6,6);c.restore()}
+  /* מסלול הכדור */
+  var tg=c.createRadialGradient(0,0,R*.74,0,0,R*.9);tg.addColorStop(0,'#1c0d05');tg.addColorStop(.5,'#6b3a17');tg.addColorStop(1,'#2d1608');
+  c.fillStyle=tg;c.beginPath();c.arc(0,0,R*.9,0,TAU);c.fill();
+  /* הגלגל המסתובב */
+  c.save();c.rotate(wa);
+  for(i=0;i<37;i++){var n=ORDER[i],a0=pocketAng(i)-PA/2,a1=pocketAng(i)+PA/2;
+    c.beginPath();c.arc(0,0,R*.76,a0,a1);c.arc(0,0,R*.5,a1,a0,true);c.closePath();
+    c.fillStyle=n===0?'#15803d':(RED[n]?'#b91c1c':'#111');c.fill();c.strokeStyle='#d4a72c';c.lineWidth=1.2;c.stroke();
+    c.save();c.rotate(pocketAng(i));c.translate(R*.68,0);c.rotate(Math.PI/2);c.fillStyle='#fff';c.font='bold '+Math.max(8,R*.07)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(String(n),0,0);c.restore()}
+  var cg=c.createRadialGradient(0,0,R*.05,0,0,R*.5);cg.addColorStop(0,'#fde68a');cg.addColorStop(.4,'#b8862b');cg.addColorStop(1,'#5b3a0c');
+  c.fillStyle=cg;c.beginPath();c.arc(0,0,R*.5,0,TAU);c.fill();
+  c.strokeStyle='rgba(60,30,5,.55)';c.lineWidth=3;
+  for(i=0;i<4;i++){c.save();c.rotate(i*Math.PI/2+Math.PI/4);c.beginPath();c.moveTo(R*.1,0);c.lineTo(R*.5,0);c.stroke();c.restore()}
+  c.fillStyle='#fde68a';c.beginPath();c.arc(0,0,R*.11,0,TAU);c.fill();c.fillStyle='#a16207';c.beginPath();c.arc(0,0,R*.05,0,TAU);c.fill();
+  c.restore();
+  /* חריץ מסלול פנימי */
+  c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=2;c.beginPath();c.arc(0,0,R*.77,0,TAU);c.stroke();
+  /* כדור */
+  if(showBall){var bx=Math.cos(ba)*br*R,by=Math.sin(ba)*br*R;
+    c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.arc(bx+2,by+3,R*.04,0,TAU);c.fill();
+    var bg=c.createRadialGradient(bx-R*.012,by-R*.012,1,bx,by,R*.04);bg.addColorStop(0,'#fff');bg.addColorStop(1,'#c7c7d1');c.fillStyle=bg;c.beginPath();c.arc(bx,by,R*.04,0,TAU);c.fill()}
+  c.restore();
+}
+var wheelA=0;
+function idxOf(n){return ORDER.indexOf(n)}
+async function spinWheel(n){
+  var T=5200,pa=pocketAng(idxOf(n)),N=6;
+  if(still()){wheelA=0;drawWheel(wheelA,wheelA+pa,.6,true);return}
+  var w0=wheelA,t0=performance.now();
+  await new Promise(function(res){
+    function fr(now){
+      var u=Math.min(1,(now-t0)/T),e=1-Math.pow(1-u,2.4),wa=w0+9*e+1.2*u;
+      var phi=pa+(1-e)*N*TAU,rr;
+      if(u<.55)rr=.84;else if(u<.82){var k=(u-.55)/.27;rr=.84-.24*k*k*(3-2*k)}else{var q=(u-.82)/.18;rr=.6+Math.sin(q*26)*.03*(1-q)}
+      wheelA=wa;drawWheel(wa,wa+phi,rr,true);
+      if(u<1)requestAnimationFrame(fr);else res();
+    }
+    requestAnimationFrame(fr);
+  });
+}
+sizeWheel();drawWheel(0,0,0,false);
+var rzT;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){if(!busy){sizeWheel();drawWheel(wheelA,0,0,false)}},200)});
 function colorOf(n){return n===0?'g':(RED[n]?'r':'b')}
 $('rl-spin').addEventListener('click',async function(){
   if(busy)return;
   if(bal<rlBet){msgRL(bal<MIN?'נגמרו הנקודות, לחץ על "קבל נקודות"':'אין מספיק נקודות לסכום הזה');return}
   busy=true;$('rl-spin').disabled=true;setBal(bal-rlBet);msgRL('הגלגל מסתובב...');
-  var out=$('rl-out'),n=rnd(37),i;
-  for(i=0;i<18;i++){var f=rnd(37);out.textContent=f;out.className='rlout '+colorOf(f);await sleep(70+i*12)}
+  var out=$('rl-out'),n=rnd(37);
+  await spinWheel(n);
   out.textContent=n;out.className='rlout '+colorOf(n)+' done';
   var b=BETS[rlType],w=b.w(n),nm=n===0?'ירוק':(RED[n]?'אדום':'שחור');
   if(w){var gain=rlBet*(b.pay+1);setBal(bal+gain);msgRL('יצא '+n+' ('+nm+'). זכית! +'+(rlBet*b.pay)+' נקודות')}
